@@ -1,7 +1,12 @@
 import networkx as nx
 import itertools
+import random
 
 def graph_partitioning_heuristic(graph, k):
+    if isinstance(k, bool) or not isinstance(k, int) or not 1 <= k <= len(graph):
+        raise ValueError("k must be an integer from 1 to the number of nodes")
+    if graph.is_directed() or graph.is_multigraph():
+        raise ValueError("Expected a simple undirected graph")
     # Create an initial partition randomly
     initial_partition = {v: i % k for i, v in enumerate(graph.nodes())}
 
@@ -14,6 +19,8 @@ def local_search(graph, initial_partition):
     current_partition = initial_partition.copy()
     best_partition = initial_partition.copy()
     best_cut_size = cut_size(graph, best_partition)
+    if len(graph) < 2:
+        return best_partition
 
     # Maximum number of iterations for local search
     max_iterations = 1000
@@ -54,8 +61,9 @@ def random_pair(lst):
     return tuple(random.sample(lst, 2))
 
 # Example usage
-graph = nx.complete_graph(10)  # Replace with your graph
-k = 2  # Replace with the desired number of partitions
-result = graph_partitioning_heuristic(graph, k)
-print("Final Partition:", result)
-print("Cut Size:", cut_size(graph, result))
+if __name__ == "__main__":
+    random.seed(42)
+    graph = nx.path_graph(10)
+    result = graph_partitioning_heuristic(graph, 2)
+    print("Final Partition:", result)
+    print("Cut Size:", cut_size(graph, result))
