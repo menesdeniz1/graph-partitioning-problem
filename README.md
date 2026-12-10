@@ -2,6 +2,8 @@
 
 University coursework exploring unweighted cut minimization on simple undirected graphs. These are educational heuristics, not exact solvers or proven optimal solutions.
 
+It was the CMP3005 term project (Fall 2023-24) of a three-person team. `CMP3005-term project.docx` is the assignment and `Grant Proposal.pdf` is the team's presentation.
+
 | Script | Method | Constraint |
 | --- | --- | --- |
 | algorithm1.py | Random-swap search retaining the best cut encountered | Balanced group sizes |
